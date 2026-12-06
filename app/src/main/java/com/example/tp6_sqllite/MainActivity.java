@@ -8,19 +8,18 @@ import android.widget.EditText;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.jmalsamar_tp6_sqllite.R;
-
 public class MainActivity extends AppCompatActivity {
 
     EditText nom, prix;
     Button b;
-    Helper h = new Helper(MainActivity.this);
+    Helper h;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        h = new Helper(MainActivity.this);
         nom = findViewById(R.id.nom);
         prix = findViewById(R.id.prix);
         b = findViewById(R.id.add);
@@ -28,10 +27,10 @@ public class MainActivity extends AppCompatActivity {
         b.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Produit p=new Produit(nom.getText().toString(),
-                        Double.parseDouble(String.valueOf(prix.getText()).toString()));
+                Produit p = new Produit(nom.getText().toString(),
+                        Double.parseDouble(prix.getText().toString()));
                 h.insertProduct(p);
-                Intent i=new Intent(MainActivity.this, listeProduit.class);
+                Intent i = new Intent(MainActivity.this, listeProduit.class);
                 startActivity(i);
             }
         });

@@ -67,4 +67,5 @@ public class Helper extends SQLiteOpenHelper {
         Produit p = new Produit(c.getInt(0),c.getString(1),c.getDouble(2));
         return p;
     }
+
 }
